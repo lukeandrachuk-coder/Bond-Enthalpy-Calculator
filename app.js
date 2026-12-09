@@ -64,6 +64,42 @@
     return {total,valid};
   }
 
+  function drawChart(brokenTotal, formedTotal, valid) {
+    const svg = $("energy-chart");
+    const ns = "http://www.w3.org/2000/svg";
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    const add = (tag, attrs, text) => {
+      const el = document.createElementNS(ns, tag);
+      Object.entries(attrs).forEach(([key,value])=>el.setAttribute(key,String(value)));
+      if(text !== undefined) el.textContent=text;
+      svg.append(el); return el;
+    };
+    if (!valid) {
+      add("text",{x:320,y:130,"text-anchor":"middle",fill:"#8291a2","font-size":14},"Complete the bond values to view the chart");
+      $("chart-note").textContent="Enter valid values in both bond lists.";
+      $("chart-delta").textContent="ΔH: —";
+      return;
+    }
+    const max=Math.max(brokenTotal,formedTotal,1)*1.18;
+    const top=24, base=194, chartHeight=150;
+    [0,0.25,0.5,0.75,1].forEach((fraction,i)=>{
+      const y=base-chartHeight*fraction;
+      add("line",{x1:76,y1:y,x2:600,y2:y,stroke:"#e8edf1","stroke-width":1});
+      add("text",{x:62,y:y+4,"text-anchor":"end",fill:"#8795a5","font-size":10},Math.round(max*fraction).toLocaleString("en-CA"));
+    });
+    add("text",{x:18,y:15,fill:"#8795a5","font-size":9},"kJ/mol");
+    const bars=[{x:190,value:brokenTotal,color:"#e6a04f",label:"Bonds broken"},{x:390,value:formedTotal,color:"#42ae83",label:"Bonds formed"}];
+    bars.forEach(b=>{
+      const h=b.value/max*chartHeight;
+      add("rect",{x:b.x,y:base-h,width:76,height:Math.max(h,0),rx:7,fill:b.color,opacity:.92});
+      add("text",{x:b.x+38,y:Math.max(base-h-10,top-5),"text-anchor":"middle",fill:"#263648","font-size":12,"font-weight":600},fmt(b.value));
+      add("text",{x:b.x+38,y:base+23,"text-anchor":"middle",fill:"#627286","font-size":11},b.label);
+    });
+    const delta=brokenTotal-formedTotal;
+    $("chart-note").textContent=delta<0?"More energy is released than absorbed.":delta>0?"More energy is absorbed than released.":"Energy absorbed and released are equal.";
+    $("chart-delta").textContent="ΔH: "+fmt(delta)+" kJ/mol";
+  }
+
   function calculate() {
     const broken=sum("broken"), formed=sum("formed");
     $("broken-total").textContent=fmt(broken.total)+" kJ/mol";
@@ -74,7 +110,7 @@
     const result=broken.total-formed.total;
     $("result").innerHTML=valid ? fmt(result)+' <small>kJ/mol</small>' : '— <small>check inputs</small>';
     $("equation").textContent=valid ? fmt(broken.total)+" − "+fmt(formed.total)+" = "+fmt(result) : "Complete all bond values";
-    $("result-description").textContent=!valid ? "Enter a valid bond count and bond enthalpy for every row." : result<0 ? "Exothermic estimate — forming the product bonds releases more energy than breaking the reactant bonds absorbs." : result>0 ? "Endothermic estimate — breaking the reactant bonds absorbs more energy than forming the product bonds releases." : "The estimated energy absorbed and released is balanced.";
+    drawChart(broken.total,formed.total,valid);\n    $("result-description").textContent=!valid ? "Enter a valid bond count and bond enthalpy for every row." : result<0 ? "Exothermic estimate — forming the product bonds releases more energy than breaking the reactant bonds absorbs." : result>0 ? "Endothermic estimate — breaking the reactant bonds absorbs more energy than forming the product bonds releases." : "The estimated energy absorbed and released is balanced.";
   }
 
   document.querySelectorAll("[data-add]").forEach(button=>button.addEventListener("click",()=>{createRow(button.dataset.add);calculate();}));
