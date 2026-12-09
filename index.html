@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Calculate reaction enthalpy from average bond enthalpies.">
+  <title>Bond Enthalpy Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Bond Enthalpy Calculator home"><span class="brand-mark">Δ</span><span>Bond<span class="brand-light">Lab</span></span></a>
+    <span class="top-note">CHEMISTRY TOOLKIT</span>
+  </header>
+  <main class="page">
+    <section class="intro">
+      <div class="eyebrow"><span class="dot"></span> REACTION ENTHALPY</div>
+      <h1>Bond enthalpy <span>calculator</span></h1>
+      <p>Estimate the enthalpy change of a reaction by comparing the energy needed to break bonds with the energy released when new bonds form.</p>
+    </section>
+    <section class="formula-card" aria-label="Calculation formula">
+      <div class="formula-label">THE PRINCIPLE</div>
+      <div class="formula"><span>ΔH</span> = <span class="break-color">Σ bonds broken</span> − <span class="form-color">Σ bonds formed</span></div>
+      <div class="formula-caption">A positive result is endothermic · A negative result is exothermic</div>
+    </section>
+    <div class="workspace">
+      <section class="bond-panel">
+        <div class="panel-heading">
+          <div><div class="section-kicker">STEP 1</div><h2>Bonds broken</h2><p>Energy absorbed to break reactant bonds.</p></div>
+          <span class="step-icon break-bg">↗</span>
+        </div>
+        <div class="table-head"><span>BOND TYPE</span><span>NUMBER</span><span>ENERGY (kJ/mol)</span><span></span></div>
+        <div id="broken-rows" class="bond-rows"></div>
+        <button class="add-row" data-add="broken" type="button">＋ Add a bond</button>
+        <div class="subtotal"><span>Energy absorbed</span><strong id="broken-total">0 kJ/mol</strong></div>
+      </section>
+      <section class="bond-panel">
+        <div class="panel-heading">
+          <div><div class="section-kicker">STEP 2</div><h2>Bonds formed</h2><p>Energy released when product bonds form.</p></div>
+          <span class="step-icon form-bg">↘</span>
+        </div>
+        <div class="table-head"><span>BOND TYPE</span><span>NUMBER</span><span>ENERGY (kJ/mol)</span><span></span></div>
+        <div id="formed-rows" class="bond-rows"></div>
+        <button class="add-row" data-add="formed" type="button">＋ Add a bond</button>
+        <div class="subtotal"><span>Energy released</span><strong id="formed-total">0 kJ/mol</strong></div>
+      </section>
+    </div>
+    <section class="result-card" aria-live="polite">
+      <div class="result-main">
+        <div class="section-kicker">STEP 3 · YOUR RESULT</div>
+        <h2>Enthalpy change (ΔH)</h2>
+        <div class="result-number" id="result">0 <small>kJ/mol</small></div>
+        <p id="result-description">Add your bond data to calculate the reaction enthalpy.</p>
+      </div>
+      <div class="result-breakdown">
+        <div><span>Bonds broken</span><strong id="result-broken">0 kJ/mol</strong></div>
+        <div><span>Bonds formed</span><strong id="result-formed">0 kJ/mol</strong></div>
+        <div class="result-equation"><span>Calculation</span><strong id="equation">0 − 0 = 0</strong></div>
+      </div>
+    </section>
+    <section class="tools-row">
+      <button id="example-button" class="secondary-button" type="button">Load methane combustion example</button>
+      <button id="reset-button" class="text-button" type="button">↺ Reset calculator</button>
+    </section>
+    <section class="reference">
+      <div class="reference-heading"><div><div class="section-kicker">QUICK REFERENCE</div><h2>Average bond enthalpies</h2></div><span class="reference-unit">kJ/mol</span></div>
+      <p>Typical approximate values. Actual bond enthalpies vary with the molecule and its chemical environment.</p>
+      <div class="reference-grid" id="reference-grid"></div>
+    </section>
+    <footer><span>BondLab · Bond Enthalpy Calculator</span><span>For learning and estimation · Values are approximate</span></footer>
+  </main>
+</body>
+</html>
