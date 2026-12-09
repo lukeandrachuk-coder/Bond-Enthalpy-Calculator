@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101827">
+  <meta name="theme-color" content="#f5f8fb">
   <meta name="description" content="Calculate reaction enthalpy from average bond enthalpies.">
   <title>Bond Enthalpy Calculator</title>
   <link rel="stylesheet" href="styles.css">
@@ -59,6 +59,18 @@
         <div><span>Bonds formed</span><strong id="result-formed">0 kJ/mol</strong></div>
         <div class="result-equation"><span>Calculation</span><strong id="equation">0 − 0 = 0</strong></div>
       </div>
+    </section>
+    <section class="chart-card" aria-labelledby="chart-title">
+      <div class="chart-heading">
+        <div><div class="section-kicker">ENERGY VISUALIZATION</div><h2 id="chart-title">Energy comparison</h2><p>See how much energy is absorbed and released in this reaction.</p></div>
+        <div class="chart-legend"><span><i class="legend-dot broken-dot"></i> Broken</span><span><i class="legend-dot formed-dot"></i> Formed</span></div>
+      </div>
+      <div class="chart-wrap">
+        <svg id="energy-chart" viewBox="0 0 640 270" role="img" aria-label="Bar chart comparing energy absorbed by bonds broken and energy released by bonds formed">
+          <text x="320" y="130" text-anchor="middle" fill="#7b8999" font-size="14">Add bond data to see the chart</text>
+        </svg>
+      </div>
+      <div class="chart-foot"><span id="chart-note">Values update automatically as you edit bonds.</span><strong id="chart-delta">ΔH: 0 kJ/mol</strong></div>
     </section>
     <section class="tools-row">
       <button id="example-button" class="secondary-button" type="button">Load methane combustion example</button>
