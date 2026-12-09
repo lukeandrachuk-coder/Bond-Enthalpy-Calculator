@@ -87,7 +87,8 @@
       add("line",{x1:76,y1:y,x2:600,y2:y,stroke:"#e8edf1","stroke-width":1});
       add("text",{x:62,y:y+4,"text-anchor":"end",fill:"#8795a5","font-size":10},Math.round(max*fraction).toLocaleString("en-CA"));
     });
-    add("text",{x:18,y:15,fill:"#8795a5","font-size":9},"kJ/mol");
+    add("line",{x1:76,y1:base,x2:600,y2:base,stroke:"#b9c5d0","stroke-width":1.5});
+    add("text",{x:18,y:15,fill:"#68798c","font-size":10},"kJ/mol");
     const bars=[{x:190,value:brokenTotal,color:"#e6a04f",label:"Bonds broken"},{x:390,value:formedTotal,color:"#42ae83",label:"Bonds formed"}];
     bars.forEach(b=>{
       const h=b.value/max*chartHeight;
