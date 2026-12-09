@@ -110,7 +110,8 @@
     const result=broken.total-formed.total;
     $("result").innerHTML=valid ? fmt(result)+' <small>kJ/mol</small>' : '— <small>check inputs</small>';
     $("equation").textContent=valid ? fmt(broken.total)+" − "+fmt(formed.total)+" = "+fmt(result) : "Complete all bond values";
-    drawChart(broken.total,formed.total,valid);\n    $("result-description").textContent=!valid ? "Enter a valid bond count and bond enthalpy for every row." : result<0 ? "Exothermic estimate — forming the product bonds releases more energy than breaking the reactant bonds absorbs." : result>0 ? "Endothermic estimate — breaking the reactant bonds absorbs more energy than forming the product bonds releases." : "The estimated energy absorbed and released is balanced.";
+    drawChart(broken.total,formed.total,valid);
+    $("result-description").textContent=!valid ? "Enter a valid bond count and bond enthalpy for every row." : result<0 ? "Exothermic estimate — forming the product bonds releases more energy than breaking the reactant bonds absorbs." : result>0 ? "Endothermic estimate — breaking the reactant bonds absorbs more energy than forming the product bonds releases." : "The estimated energy absorbed and released is balanced.";
   }
 
   document.querySelectorAll("[data-add]").forEach(button=>button.addEventListener("click",()=>{createRow(button.dataset.add);calculate();}));
